@@ -1,6 +1,6 @@
 {
   "appId": "com.uroozai.app",
   "appName": "عروض AI",
-  "webDir": ".",
+  "webDir": "www",
   "bundledWebRuntime": false
 }

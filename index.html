@@ -1,16 +1,157 @@
-<!doctype html>
-<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#173e35"><title>عروض AI</title>
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عروض AI</title>
 <style>
-@font-face{font-family:serifUrdu;src:local('Noto Nastaliq Urdu'),local('Noto Naskh Arabic'),local('serif')}*{box-sizing:border-box}body{margin:0;background:#faf7ed;color:#203c35;font-family:serifUrdu,'Noto Naskh Arabic',serif}.hero{background:#173e35;color:#f4dfaa;text-align:center;padding:38px 18px 30px;border-bottom:6px solid #c7a45e}.hero h1{font-size:38px;margin:0 0 14px}.hero p{color:#eee4cd;font-size:18px;margin:8px 0}.status{font-size:13px;color:#e4d6b4}.wrap{padding:22px 16px;max-width:720px;margin:auto}.tabs{display:flex;gap:10px;margin-bottom:18px}.tabs button{flex:1;border:0;border-radius:17px;padding:17px 6px;font-size:18px;background:#c7a45e;color:#183d34;font-family:inherit}.tabs button.active{background:#173e35;color:white}.card{background:white;border-radius:24px;padding:22px 18px;margin:0 0 18px;box-shadow:0 5px 22px #263c3010}.card h2{font-size:22px;margin:0 0 15px}.hint{color:#777;font-size:15px;line-height:1.9}textarea{width:100%;height:180px;border:1px solid #d8d5cb;border-radius:18px;padding:16px;font:20px/2 serifUrdu,serif;resize:vertical;outline-color:#c7a45e}button{cursor:pointer}.actions{display:flex;gap:10px;margin-top:15px}.actions button{flex:1;border:0;border-radius:17px;padding:17px 6px;font:18px serifUrdu}.primary{background:#173e35;color:white}.secondary{background:#858585;color:white}.gold{background:#c7a45e;color:#173e35}.result{display:none;background:#f8f2df;border-right:4px solid #c7a45e;border-radius:12px;padding:14px;margin-top:16px;line-height:2;font-size:17px}.meter{padding:12px 0;border-bottom:1px solid #eee}.meter:last-child{border:0}.pill{display:inline-block;background:#e9dfc5;border-radius:20px;padding:4px 12px;font-size:14px}.footer{text-align:center;color:#888;font-size:13px;padding:10px 20px 28px}
-</style></head><body>
-<header class="hero"><h1>عروض AI</h1><p>اردو شاعری کے عروضی معاون</p><div class="status" id="net">آف لائن تجزیہ دستیاب ہے</div></header>
-<main class="wrap"><div class="tabs"><button id="tab1" class="active" onclick="showTab('write')">بحور کی لائبریری</button><button id="tab2" onclick="showTab('library')">شعر کا تجزیہ</button></div>
-<section id="write" class="card"><h2>اپنا شعر یا غزل لکھیں</h2><textarea id="poem" placeholder="یہاں اپنا شعر لکھیں..."></textarea><div class="actions"><button class="secondary" onclick="document.getElementById('poem').value='';document.getElementById('result').style.display='none'">صاف کریں</button><button class="primary" onclick="analyze()">ابتدائی جانچ</button></div><div class="result" id="result"></div><p class="hint">نوٹ: یہ ابتدائی معاون ہے۔ اردو میں درست تقطیع کے لیے تلفظ، وصل و وقف، اضافت، تشدید اور زحافات کو سمجھنا ضروری ہے۔ نتیجہ حتمی عروضی فیصلہ نہیں ہے۔</p></section>
-<section id="library" class="card" style="display:none"><h2>بحور کی مختصر لائبریری</h2><div class="meter"><b>بحرِ رمل مثمن محذوف</b><br><span class="pill">فاعلاتن فاعلاتن فاعلاتن فاعلن</span></div><div class="meter"><b>بحرِ ہزج مثمن سالم</b><br><span class="pill">مفاعیلن مفاعیلن مفاعیلن مفاعیلن</span></div><div class="meter"><b>بحرِ متقارب مثمن سالم</b><br><span class="pill">فعولن فعولن فعولن فعولن</span></div><div class="meter"><b>بحرِ رجز مثمن سالم</b><br><span class="pill">مستفعلن مستفعلن مستفعلن مستفعلن</span></div><p class="hint">یہ معروف اوزان کی تعارفی فہرست ہے؛ ہر شعر کو صرف الفاظ گن کر کسی بحر میں رکھنا درست نہیں۔</p></section>
-<section class="card"><h2>استعمال کا طریقہ</h2><p class="hint">اپنا مصرع یا شعر درج کریں، پھر ابتدائی جانچ دبائیں۔ ایپ بنیادی رہنمائی آف لائن دیتی ہے۔ انٹرنیٹ موجود ہونے پر بھی مکمل خودکار عروضی انجن اس ابتدائی ورژن میں شامل نہیں؛ اسے اگلے مرحلے میں مستند لغت اور قواعد کے ساتھ جوڑا جا سکتا ہے۔</p></section></main><div class="footer">عروض AI · ابتدائی ورژن 1.0</div>
+body {
+  margin:0;
+  padding:15px;
+  background:#f8f5eb;
+  color:#183d34;
+  font-family:serif;
+}
+header {
+  background:#183d34;
+  color:#f3d99c;
+  padding:20px;
+  text-align:center;
+  border-radius:15px;
+}
+h1 {font-size:34px}
+.card {
+  background:white;
+  padding:18px;
+  margin-top:16px;
+  border-radius:15px;
+}
+textarea,select {
+  width:100%;
+  box-sizing:border-box;
+  padding:12px;
+  font-size:19px;
+  border:1px solid #ccc;
+  border-radius:10px;
+  font-family:serif;
+  margin:8px 0;
+}
+button {
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  background:#183d34;
+  color:white;
+  font-size:17px;
+  margin:5px;
+  font-family:serif;
+}
+#result {
+  background:#f5edda;
+  padding:12px;
+  margin-top:12px;
+  border-radius:10px;
+  line-height:2.2;
+  white-space:pre-wrap;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>عروض AI</h1>
+<p>اردو شاعری کا عروضی معاون</p>
+</header>
+
+<div class="card">
+<h2>اپنی شاعری لکھیں</h2>
+
+<textarea id="poem" rows="7"
+placeholder="اپنا شعر یا تحریر یہاں لکھیں"></textarea>
+
+<h3>صنفِ سخن منتخب کریں</h3>
+<select id="genre">
+<option value="auto">خودکار شناخت</option>
+<option value="ghazal">غزل</option>
+<option value="nazm">نظم</option>
+<option value="nasr">نثر</option>
+<option value="rubai">رباعی</option>
+</select>
+
+<button onclick="analyze()">تجزیہ کریں</button>
+<button onclick="suggest()">اصلاح کی تجاویز</button>
+<button onclick="clearText()">صاف کریں</button>
+
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h2>بحور کی معلومات</h2>
+<p>بحرِ رمل: فاعلاتن فاعلاتن فاعلاتن فاعلن</p>
+<p>بحرِ ہزج: مفاعیلن مفاعیلن مفاعیلن مفاعیلن</p>
+<p>بحرِ متقارب: فعولن فعولن فعولن فعولن</p>
+<p>بحرِ رجز: مستفعلن مستفعلن مستفعلن مستفعلن</p>
+</div>
+
 <script>
-function online(){try{return window.AndroidNet?AndroidNet.isOnline():navigator.onLine}catch(e){return navigator.onLine}}
-function setNet(){document.getElementById('net').textContent=online()?'انٹرنیٹ موجود ہے · بنیادی سہولت آف لائن بھی دستیاب':'آف لائن موڈ · بنیادی سہولت دستیاب'}setNet();window.addEventListener('online',setNet);window.addEventListener('offline',setNet);
-function showTab(t){let w=t==='write';document.getElementById('write').style.display=w?'block':'none';document.getElementById('library').style.display=w?'none':'block';document.getElementById('tab1').classList.toggle('active',w);document.getElementById('tab2').classList.toggle('active',!w)}
-function analyze(){let s=document.getElementById('poem').value.trim();let r=document.getElementById('result');r.style.display='block';if(!s){r.textContent='پہلے اپنا شعر یا مصرع درج کریں۔';return}let lines=s.split(/[\n۔!?؟]+/).map(x=>x.trim()).filter(Boolean);let cleaned=s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\s،۔؛!?؟ـ]/g,'');let letters=[...cleaned].length;let words=s.trim().split(/\s+/).filter(Boolean).length;r.innerHTML='<b>ابتدائی رپورٹ</b><br>مصرعوں کی تعداد: '+lines.length+'<br>الفاظ کی تعداد: '+words+'<br>بنیادی حروف (تقریبی): '+letters+'<br><br><b>اگلا قدم:</b> درست بحر اور تقطیع بتانے کے لیے ہر لفظ کا صحیح تلفظ اور صوتی وزن درکار ہے۔ اس ورژن میں خودکار بحر کی تصدیق فعال نہیں۔<br><span class="pill">ابتدائی جانچ، حتمی فیصلہ نہیں</span>'}
-</script></body></html>
+function analyze() {
+ let s=document.getElementById("poem").value.trim();
+ let g=document.getElementById("genre").value;
+ let r=document.getElementById("result");
+
+ if(!s) {
+  r.innerText="پہلے شاعری یا تحریر لکھیں۔";
+  return;
+ }
+
+ let lines=s.split(/\n/).filter(x=>x.trim());
+ let name={
+  ghazal:"غزل",
+  nazm:"نظم",
+  nasr:"نثر",
+  rubai:"رباعی"
+ };
+
+ let result="";
+
+ if(g==="auto") {
+  if(lines.length===4) result="رباعی کا ابتدائی امکان";
+  else if(lines.length>=5) result="نظم کا ابتدائی امکان";
+  else if(lines.length>=2) result="غزل یا مختصر نظم کا امکان";
+  else result="نثر یا ایک مصرع";
+ } else {
+  result="منتخب صنف: "+name[g];
+ }
+
+ r.innerText=
+ "صنفِ سخن: "+result+
+ "\nمصرعوں کی تعداد: "+lines.length+
+ "\nالفاظ کی تعداد: "+s.split(/\s+/).length+
+ "\n\nبحر اور ارکان کی خودکار تصدیق اس ورژن میں ابھی دستیاب نہیں۔";
+}
+
+function suggest() {
+ let s=document.getElementById("poem").value;
+ let r=document.getElementById("result");
+
+ if(!s.trim()) {
+  r.innerText="پہلے شعر لکھیں۔";
+  return;
+ }
+
+ r.innerText=
+ "اصلاح کے لیے تجاویز:\n"+
+ "1۔ الفاظ کا درست تلفظ دیکھیں۔\n"+
+ "2۔ قافیہ اور ردیف کی پابندی جانچیں۔\n"+
+ "3۔ ہر مصرع کو پڑھ کر روانی دیکھیں۔\n"+
+ "4۔ بحر کی تصدیق کے لیے تقطیع ضروری ہے۔";
+}
+
+function clearText() {
+ document.getElementById("poem").value="";
+ document.getElementById("result").innerText="";
+ document.getElementById("genre").value="auto";
+}
+</script>
+</body>
+</html>

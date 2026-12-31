@@ -1,157 +1,963 @@
-
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عروض AI</title>
-<style>
-body {
-  margin:0;
-  padding:15px;
-  background:#f8f5eb;
-  color:#183d34;
-  font-family:serif;
-}
-header {
-  background:#183d34;
-  color:#f3d99c;
-  padding:20px;
-  text-align:center;
-  border-radius:15px;
-}
-h1 {font-size:34px}
-.card {
-  background:white;
-  padding:18px;
-  margin-top:16px;
-  border-radius:15px;
-}
-textarea,select {
-  width:100%;
-  box-sizing:border-box;
-  padding:12px;
-  font-size:19px;
-  border:1px solid #ccc;
-  border-radius:10px;
-  font-family:serif;
-  margin:8px 0;
-}
-button {
-  padding:12px;
-  border:0;
-  border-radius:10px;
-  background:#183d34;
-  color:white;
-  font-size:17px;
-  margin:5px;
-  font-family:serif;
-}
-#result {
-  background:#f5edda;
-  padding:12px;
-  margin-top:12px;
-  border-radius:10px;
-  line-height:2.2;
-  white-space:pre-wrap;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <title>عروض Ai — ہارون پروؔاز</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --primary: #0f3d2e;
+      --primary-light: #1a5c46;
+      --accent: #c59b27;
+      --accent-soft: #f7f0d6;
+      --text: #1b2420;
+      --muted: #5a6b63;
+      --border: #d9e2dd;
+      --ok: #1d7a46;
+      --ok-bg: #e7f6ed;
+      --err: #b42318;
+      --err-bg: #fdecec;
+      --warn: #b54708;
+      --warn-bg: #fef3e6;
+      --shadow: 0 6px 20px rgba(15, 61, 46, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Naskh Arabic', serif;
+      line-height: 1.75;
+    }
+    .urdu-nastaliq {
+      font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+      line-height: 2.3;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #09261c 100%);
+      color: #fff;
+      padding: 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d8b343, #9e7614);
+      color: #09261c;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .brand small {
+      display: block;
+      font-size: 12px;
+      color: #cfe0d8;
+      margin-top: -2px;
+    }
+
+    .icon-btn {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.22); }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .label-row label {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    textarea, input[type="text"], input[type="password"], select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 17px;
+      font-family: 'Noto Naskh Arabic', serif;
+      background: #fbfdfb;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    textarea:focus, input:focus, select:focus {
+      border-color: var(--primary-light);
+      background: #fff;
+    }
+    textarea#poetryInput {
+      min-height: 170px;
+      resize: vertical;
+      line-height: 2;
+      font-size: 18px;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .action-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s, opacity 0.2s, box-shadow 0.2s;
+    }
+    .action-btn:active { transform: scale(0.98); }
+    .action-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-taqti {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-ai-taqti {
+      background: linear-gradient(135deg, #165a44, #0d3a2c);
+      color: #fff;
+      border: 1px solid #d8b343;
+    }
+    .btn-gemini {
+      background: linear-gradient(135deg, #1b4b8a, #2c3e9e);
+      color: #fff;
+    }
+    .btn-bayaz {
+      background: var(--accent-soft);
+      color: #5c4305;
+      border: 1px solid #e1c772;
+    }
+    .btn-clear {
+      background: #eef2f0;
+      color: var(--muted);
+    }
+
+    .btn-gemini .en-label {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      direction: ltr;
+    }
+    .btn-gemini .ur-sub {
+      background: rgba(255,255,255,0.2);
+      padding: 1px 8px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .meter-banner {
+      background: var(--accent-soft);
+      border: 1px solid #e2c970;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .meter-banner strong { color: #5c4305; font-size: 16px; }
+    .meter-banner .weights-pill {
+      direction: ltr;
+      background: #fff;
+      border: 1px solid #d8c068;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-family: monospace;
+      font-size: 14px;
+      color: var(--primary);
+    }
+
+    .line-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fcfefd;
+    }
+    .line-box.ok { border-right: 5px solid var(--ok); }
+    .line-box.bad { border-right: 5px solid var(--err); background: #fffafa; }
+
+    .line-top-meter {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .status-pill {
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+    .status-pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .status-pill.bad { background: var(--err-bg); color: var(--err); }
+
+    .misra-text {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 4px 0 8px;
+      color: #111814;
+    }
+
+    .arkaan-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 10px;
+      direction: ltr;
+      justify-content: flex-end;
+    }
+    .rukn-chip {
+      background: #eef4f1;
+      border: 1px solid #c9dad2;
+      border-radius: 10px;
+      padding: 4px 10px;
+      text-align: center;
+      min-width: 68px;
+    }
+    .rukn-chip .code {
+      display: block;
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .rukn-chip .name {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      direction: rtl;
+    }
+
+    .edit-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .edit-box-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .edit-box input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+      font-size: 16px;
+      padding: 9px 12px;
+    }
+    .save-line-btn {
+      background: var(--ok);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .save-line-btn:hover { opacity: 0.92; }
+
+    .ai-correction-box {
+      margin-top: 10px;
+      background: var(--ok-bg);
+      border: 1px solid #9bd8b4;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .ai-correction-box .tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ok);
+      margin-bottom: 4px;
+    }
+    .ai-correction-box .corrected-line {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0b3b20;
+    }
+    .apply-btn {
+      margin-top: 6px;
+      background: #fff;
+      color: var(--ok);
+      border: 1px solid var(--ok);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .grade-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #f5f8ff;
+      border: 1px solid #cbd9f7;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .grade-badge {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+      font-family: system-ui, sans-serif;
+    }
+    .grade-A { background: linear-gradient(135deg, #16794c, #0d5232); }
+    .grade-B { background: linear-gradient(135deg, #2159a8, #163b70); }
+    .grade-C { background: linear-gradient(135deg, #c26d10, #8f4e08); }
+    .grade-D { background: linear-gradient(135deg, #b42318, #7a140c); }
+
+    .critique-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .critique-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+    }
+    .critique-box.pros { background: var(--ok-bg); border-color: #a9dfc0; }
+    .critique-box.cons { background: var(--err-bg); border-color: #f3c1be; }
+    .critique-box h4 { margin: 0 0 6px; font-size: 15px; }
+    .critique-box ul { margin: 0; padding-right: 18px; }
+
+    .bayaz-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fbfdfb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .bayaz-item-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 70%;
+    }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+    .modal h3 { margin: 0 0 10px; color: var(--primary); }
+    .note { font-size: 13px; color: var(--muted); }
+    .loading {
+      text-align: center;
+      padding: 18px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+  </style>
 </head>
 <body>
-<header>
-<h1>عروض AI</h1>
-<p>اردو شاعری کا عروضی معاون</p>
-</header>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">ع</div>
+      <div>
+        <h1>عروض Ai</h1>
+        <small>تقطیع، اصلاح اور شعری تنقید — ہارون پروؔاز</small>
+      </div>
+    </div>
+    <button class="icon-btn" id="openSettingsBtn">⚙️ API سیٹنگ</button>
+  </header>
 
-<div class="card">
-<h2>اپنی شاعری لکھیں</h2>
+  <main>
+    <section class="card">
+      <div class="label-row">
+        <label for="poetryInput">اپنا کلام یہاں درج کریں</label>
+        <span class="note">ہر مصرع الگ سطر میں لکھیں</span>
+      </div>
+      <textarea id="poetryInput" class="urdu-nastaliq" placeholder="مثال کے طور پر:
+چھپ چھپ کے مجھ کو دیکھنا محفل میں گل بدن
+یہ سادگی بھی قہر ہے یہ شوخیاں بھی ہیں"></textarea>
 
-<textarea id="poem" rows="7"
-placeholder="اپنا شعر یا تحریر یہاں لکھیں"></textarea>
+      <div class="btn-grid">
+        <button class="action-btn btn-taqti" id="taqtiBtn">📏 تقطیع</button>
+        <button class="action-btn btn-ai-taqti" id="aiFullTaqtiBtn">Ai مکمل تقطیع</button>
+        <button class="action-btn btn-gemini" id="geminiBtn">
+          <span class="en-label">Gemini AI</span>
+          <span class="ur-sub">کیٹگری A/B/C/D</span>
+        </button>
+        <button class="action-btn btn-bayaz" id="saveBayazBtn">📒 بیاض میں محفوظ</button>
+        <button class="action-btn btn-clear" id="clearBtn">صاف کریں</button>
+      </div>
+    </section>
 
-<h3>صنفِ سخن منتخب کریں</h3>
-<select id="genre">
-<option value="auto">خودکار شناخت</option>
-<option value="ghazal">غزل</option>
-<option value="nazm">نظم</option>
-<option value="nasr">نثر</option>
-<option value="rubai">رباعی</option>
-</select>
+    <section class="card" id="resultSection" style="display:none;">
+      <div id="resultContent"></div>
+    </section>
 
-<button onclick="analyze()">تجزیہ کریں</button>
-<button onclick="suggest()">اصلاح کی تجاویز</button>
-<button onclick="clearText()">صاف کریں</button>
+    <section class="card">
+      <div class="label-row">
+        <label>بیاض (محفوظ شدہ کلام)</label>
+        <span class="note" id="bayazCount">0 کلام</span>
+      </div>
+      <div id="bayazList"></div>
+    </section>
+  </main>
 
-<div id="result"></div>
-</div>
+  <!-- API Key Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h3>Gemini AI API سیٹنگ</h3>
+      <p class="note">لائیو <strong>Ai مکمل تقطیع</strong> اور <strong>Gemini AI کیٹگری (A/B/C/D)</strong> تجزیے کے لیے اپنی Gemini API Key درج کریں۔ اگر کی موجود نہ ہو تو ایپ مقامی (Local) تجزیے کے ساتھ بھی کام کرے گی۔</p>
+      <label for="apiKeyInput" style="font-weight:700; display:block; margin-bottom:6px;">Gemini API Key</label>
+      <input type="password" id="apiKeyInput" placeholder="AIza..." dir="ltr" />
+      <div style="display:flex; gap:8px; margin-top:14px; justify-content:flex-end;">
+        <button class="mini-btn" id="closeSettingsBtn">بند کریں</button>
+        <button class="save-line-btn" id="saveApiKeyBtn">محفوظ کریں</button>
+      </div>
+    </div>
+  </div>
 
-<div class="card">
-<h2>بحور کی معلومات</h2>
-<p>بحرِ رمل: فاعلاتن فاعلاتن فاعلاتن فاعلن</p>
-<p>بحرِ ہزج: مفاعیلن مفاعیلن مفاعیلن مفاعیلن</p>
-<p>بحرِ متقارب: فعولن فعولن فعولن فعولن</p>
-<p>بحرِ رجز: مستفعلن مستفعلن مستفعلن مستفعلن</p>
-</div>
+  <script>
+    const BAHRS = [
+      {
+        name: "ہزج مثمن سالم",
+        pattern: "1222122212221222",
+        arkaan: [
+          { code: "1222", name: "مفاعیلن" },
+          { code: "1222", name: "مفاعیلن" },
+          { code: "1222", name: "مفاعیلن" },
+          { code: "1222", name: "مفاعیلن" }
+        ]
+      },
+      {
+        name: "ہزج مثمن اخرب مکفوف محذوف",
+        pattern: "22112211221122",
+        arkaan: [
+          { code: "221", name: "مفعولُ" },
+          { code: "1221", name: "مفاعیلُ" },
+          { code: "1221", name: "مفاعیلُ" },
+          { code: "122", name: "فعولن" }
+        ]
+      },
+      {
+        name: "مضارع مثمن اخرب مکفوف محذوف",
+        pattern: "22121211221212",
+        arkaan: [
+          { code: "221", name: "مفعولُ" },
+          { code: "2121", name: "فاعلاتُ" },
+          { code: "1221", name: "مفاعیلُ" },
+          { code: "212", name: "فاعلن" }
+        ]
+      },
+      {
+        name: "کامل مثمن سالم",
+        pattern: "11212112121121211212",
+        arkaan: [
+          { code: "11212", name: "متفاعلن" },
+          { code: "11212", name: "متفاعلن" },
+          { code: "11212", name: "متفاعلن" },
+          { code: "11212", name: "متفاعلن" }
+        ]
+      },
+      {
+        name: "رمل مثمن محذوف",
+        pattern: "212221222122212",
+        arkaan: [
+          { code: "2122", name: "فاعلاتن" },
+          { code: "2122", name: "فاعلاتن" },
+          { code: "2122", name: "فاعلاتن" },
+          { code: "212", name: "فاعلن" }
+        ]
+      },
+      {
+        name: "متقارب مثمن سالم",
+        pattern: "122122122122",
+        arkaan: [
+          { code: "122", name: "فعولن" },
+          { code: "122", name: "فعولن" },
+          { code: "122", name: "فعولن" },
+          { code: "122", name: "فعولن" }
+        ]
+      }
+    ];
 
-<script>
-function analyze() {
- let s=document.getElementById("poem").value.trim();
- let g=document.getElementById("genre").value;
- let r=document.getElementById("result");
+    const poetryInput = document.getElementById("poetryInput");
+    const resultSection = document.getElementById("resultSection");
+    const resultContent = document.getElementById("resultContent");
+    const settingsModal = document.getElementById("settingsModal");
+    const apiKeyInput = document.getElementById("apiKeyInput");
 
- if(!s) {
-  r.innerText="پہلے شاعری یا تحریر لکھیں۔";
-  return;
- }
+    const STORAGE_KEY_API = "arooz_ai_gemini_key";
+    const STORAGE_KEY_BAYAZ = "arooz_ai_bayaz_items";
 
- let lines=s.split(/\n/).filter(x=>x.trim());
- let name={
-  ghazal:"غزل",
-  nazm:"نظم",
-  nasr:"نثر",
-  rubai:"رباعی"
- };
+    function getLines() {
+      return poetryInput.value
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+    }
 
- let result="";
+    function setLines(lines) {
+      poetryInput.value = lines.join("\n");
+    }
 
- if(g==="auto") {
-  if(lines.length===4) result="رباعی کا ابتدائی امکان";
-  else if(lines.length>=5) result="نظم کا ابتدائی امکان";
-  else if(lines.length>=2) result="غزل یا مختصر نظم کا امکان";
-  else result="نثر یا ایک مصرع";
- } else {
-  result="منتخب صنف: "+name[g];
- }
+    function cleanWord(w) {
+      return w.replace(/[.,،۔!؟?؛:"'()\[\]{}]/g, "").trim();
+    }
 
- r.innerText=
- "صنفِ سخن: "+result+
- "\nمصرعوں کی تعداد: "+lines.length+
- "\nالفاظ کی تعداد: "+s.split(/\s+/).length+
- "\n\nبحر اور ارکان کی خودکار تصدیق اس ورژن میں ابھی دستیاب نہیں۔";
-}
+    function estimateLinePattern(line) {
+      const words = line.split(/\s+/).map(cleanWord).filter(Boolean);
+      let code = "";
+      for (const word of words) {
+        if (word.length <= 1) {
+          code += "1";
+        } else if (word.length === 2) {
+          code += "2";
+        } else if (word.length === 3) {
+          code += /[اویںی]/.test(word[1]) ? "21" : "12";
+        } else if (word.length === 4) {
+          code += "122".slice(0, 3);
+        } else {
+          const chunks = Math.max(2, Math.round(word.length / 2));
+          for (let i = 0; i < chunks; i++) {
+            code += (i % 2 === 0) ? "1" : "2";
+          }
+        }
+      }
+      return code;
+    }
 
-function suggest() {
- let s=document.getElementById("poem").value;
- let r=document.getElementById("result");
+    function patternDistance(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
 
- if(!s.trim()) {
-  r.innerText="پہلے شعر لکھیں۔";
-  return;
- }
+    function detectBestBahr(lines) {
+      const patterns = lines.map(estimateLinePattern);
+      let best = BAHRS[0];
+      let bestScore = Infinity;
+      for (const bahr of BAHRS) {
+        const avgDist = patterns.reduce((sum, p) => sum + patternDistance(p, bahr.pattern), 0) / patterns.length;
+        if (avgDist < bestScore) {
+          bestScore = avgDist;
+          best = bahr;
+        }
+      }
+      return best;
+    }
 
- r.innerText=
- "اصلاح کے لیے تجاویز:\n"+
- "1۔ الفاظ کا درست تلفظ دیکھیں۔\n"+
- "2۔ قافیہ اور ردیف کی پابندی جانچیں۔\n"+
- "3۔ ہر مصرع کو پڑھ کر روانی دیکھیں۔\n"+
- "4۔ بحر کی تصدیق کے لیے تقطیع ضروری ہے۔";
-}
+    function renderArkaanChips(bahr) {
+      return `
+        <div class="arkaan-row">
+          ${bahr.arkaan.map(r => `
+            <div class="rukn-chip">
+              <span class="code">${r.code}</span>
+              <span class="name">${r.name}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
 
-function clearText() {
- document.getElementById("poem").value="";
- document.getElementById("result").innerText="";
- document.getElementById("genre").value="auto";
-}
-</script>
+    // 1) تقطیع بٹن (مع ارکان اور ترمیم/اصلاح)
+    function runTaqti() {
+      const lines = getLines();
+      if (!lines.length) return alert("براہِ کرم پہلے کلام درج کریں۔");
+
+      const bestBahr = detectBestBahr(lines);
+      const html = `
+        <div class="meter-banner">
+          <strong>منتخب بحر: ${bestBahr.name}</strong>
+          <span class="weights-pill">${bestBahr.arkaan.map(r => r.code).join(" ")}</span>
+        </div>
+        ${lines.map((line, idx) => {
+          const pat = estimateLinePattern(line);
+          const dist = patternDistance(pat, bestBahr.pattern);
+          const isOk = dist <= 3;
+          return `
+            <div class="line-box ${isOk ? "ok" : "bad"}">
+              <div class="line-top-meter">
+                <span>بحر: ${bestBahr.name}</span>
+                <span class="status-pill ${isOk ? "ok" : "bad"}">${isOk ? "با بحر" : "خارج از بحر / اصلاح طلب"}</span>
+              </div>
+              <div class="misra-text urdu-nastaliq">${escapeHtml(line)}</div>
+              ${renderArkaanChips(bestBahr)}
+              <div class="edit-box">
+                <div class="edit-box-row">
+                  <input type="text" id="editLine_${idx}" value="${escapeAttr(line)}" placeholder="مصرعے میں ترمیم کریں..." />
+                  <button class="save-line-btn" onclick="applyLineEdit(${idx})">ترمیم محفوظ کریں</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      `;
+      resultContent.innerHTML = html;
+      resultSection.style.display = "block";
+    }
+
+    window.applyLineEdit = function(idx) {
+      const input = document.getElementById(`editLine_${idx}`);
+      if (!input) return;
+      const lines = getLines();
+      lines[idx] = input.value.trim();
+      setLines(lines.filter(Boolean));
+      runTaqti();
+    };
+
+    window.replaceLineFromAI = function(idx, newText) {
+      const lines = getLines();
+      lines[idx] = newText.trim();
+      setLines(lines.filter(Boolean));
+      runTaqti();
+    };
+
+    async function callGeminiAPI(promptText) {
+      const key = localStorage.getItem(STORAGE_KEY_API);
+      if (!key) return null;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: { responseMimeType: "application/json" }
+        })
+      });
+      if (!res.ok) throw new Error("API کال ناکام ہوئی");
+      const data = await res.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      return JSON.parse(raw);
+    }
+
+    // 2) Ai مکمل تقطیع بٹن
+    async function runAiFullTaqti() {
+      const lines = getLines();
+      if (!lines.length) return alert("براہِ کرم پہلے کلام درج کریں۔");
+
+      const bestBahr = detectBestBahr(lines);
+      resultSection.style.display = "block";
+      resultContent.innerHTML = `<div class="loading">Ai مکمل تقطیع جاری ہے...</div>`;
+
+      let aiData = null;
+      try {
+        const prompt = `آپ ایک ماہر اردو شاعر اور استادِ عروض ہیں۔ اس کلام کی مکمل تقطیع کریں:
+${lines.map((l, i) => `${i + 1}. ${l}`).join("\n")}
+
+صرف خالص JSON واپس کریں اس ڈھانچے کے ساتھ:
+{
+  "bahr": "بحر کا نام",
+  "lines": [
+    {
+      "original": "اصل مصرع",
+      "status": "ok یا bad",
+      "corrected": "اگر bad ہو تو اسی مصرعے کا مفہوم، ترنم اور تسلسل برقرار رکھتے ہوئے بابحر متبادل، ورنہ خالی string",
+      "note": "مختصر عروضی وجہ"
+    }
+  ]
+}`;
+        aiData = await callGeminiAPI(prompt);
+      } catch (e) {
+        aiData = null;
+      }
+
+      const bahrName = aiData?.bahr || bestBahr.name;
+      const items = aiData?.lines || lines.map(line => {
+        const dist = patternDistance(estimateLinePattern(line), bestBahr.pattern);
+        const isOk = dist <= 3;
+        return {
+          original: line,
+          status: isOk ? "ok" : "bad",
+          corrected: isOk ? "" : line,
+          note: isOk ? "موزوں معلوم ہوتا ہے" : "تخمینہ شدہ وزن میں کمی بیشی ہے، متبادل کے لیے API Key شامل کریں"
+        };
+      });
+
+      resultContent.innerHTML = `
+        <div class="meter-banner">
+          <strong>Ai مکمل تقطیع — بحر: ${escapeHtml(bahrName)}</strong>
+          <span class="weights-pill">${bestBahr.arkaan.map(r => r.code).join(" ")}</span>
+        </div>
+        ${items.map((item, idx) => {
+          const isOk = item.status === "ok";
+          return `
+            <div class="line-box ${isOk ? "ok" : "bad"}">
+              <div class="line-top-meter">
+                <span>مصرع ${idx + 1} — ${escapeHtml(bahrName)}</span>
+                <span class="status-pill ${isOk ? "ok" : "bad"}">${isOk ? "با بحر" : "خارج از بحر"}</span>
+              </div>
+              <div class="misra-text urdu-nastaliq">${escapeHtml(item.original)}</div>
+              <div class="note">${escapeHtml(item.note || "")}</div>
+              ${!isOk && item.corrected ? `
+                <div class="ai-correction-box">
+                  <div class="tag">✅ بابحر اصلاح شدہ متبادل (ترنم اور تسلسل برقرار):</div>
+                  <div class="corrected-line urdu-nastaliq">${escapeHtml(item.corrected)}</div>
+                  <button class="apply-btn" onclick='replaceLineFromAI(${idx}, ${JSON.stringify(item.corrected)})'>یہ درست مصرع لاگو کریں</button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    // 3) Gemini AI کیٹگری (A / B / C / D)
+    async function runGeminiCritique() {
+      const lines = getLines();
+      if (!lines.length) return alert("براہِ کرم پہلے مکمل کلام درج کریں۔");
+
+      resultSection.style.display = "block";
+      resultContent.innerHTML = `<div class="loading">Gemini AI مکمل کلام کی درجہ بندی کر رہا ہے...</div>`;
+
+      const bestBahr = detectBestBahr(lines);
+      let critique = null;
+
+      try {
+        const prompt = `آپ اردو شاعری کے ایک مستند نقاد اور استادِ عروض ہیں۔ اس مکمل کلام کا ہر پہلو (بحر، وزن، قافیہ، ردیف، ترنم، تغزل اور فصاحت) پر جائزہ لے کر درجہ بندی کریں:
+- A: جو کلام بحر اور شاعری کے ہر تقاضے پر بہترین ہو
+- B: اچھا کلام مگر ہلکی فنی یا لفظی گنجائش باقی ہو
+- C: اوسط کلام جس میں واضح عروضی یا بیانی خامیاں ہوں
+- D: کمزور کلام جو زیادہ تر خارج از بحر یا اصلاح طلب ہو
+
+کلام:
+${lines.join("\n")}
+
+صرف خالص JSON واپس کریں:
+{
+  "grade": "A یا B یا C یا D",
+  "title": "درجے کا مختصر اردو عنوان",
+  "summary": "مجموعی تفصیلی رائے",
+  "pros": ["خوبی 1", "خوبی 2"],
+  "cons": ["خامی 1", "خامی 2"]
+}`;
+        critique = await callGeminiAPI(prompt);
+      } catch (e) {
+        critique = null;
+      }
+
+      if (!critique) {
+        const okCount = lines.filter(l => patternDistance(estimateLinePattern(l), bestBahr.pattern) <= 3).length;
+        const ratio = okCount / lines.length;
+        const grade = ratio >= 0.9 ? "A" : ratio >= 0.7 ? "B" : ratio >= 0.45 ? "C" : "D";
+        critique = {
+          grade,
+          title: grade === "A" ? "موزوں اور معیاری کلام" : grade === "B" ? "اچھا کلام (معمولی اصلاح)" : grade === "C" ? "اوسط کلام (اصلاح طلب)" : "زیادہ توجہ اور اصلاح درکار",
+          summary: "یہ ابتدائی مقامی تجزیہ ہے۔ گہری ادبی و عروضی تنقید کے لیے اوپر API سیٹنگ سے Gemini API Key شامل کریں۔",
+          pros: ["خیال اور تسلسل کی کوشش موجود ہے", `بحر کا اندازہ: ${bestBahr.name}`],
+          cons: ["بعض مصرعوں کے وزن اور الفاظ کی ترتیب کا دوبارہ جائزہ لیا جا سکتا ہے"]
+        };
+      }
+
+      const g = ["A","B","C","D"].includes(critique.grade) ? critique.grade : "C";
+      resultContent.innerHTML = `
+        <div class="grade-card">
+          <div class="grade-badge grade-${g}">${g}</div>
+          <div>
+            <div style="font-size:18px; font-weight:800; color:var(--primary);">
+              Gemini AI کیٹگری ${g} — ${escapeHtml(critique.title || "")}
+            </div>
+            <div style="margin-top:4px;">${escapeHtml(critique.summary || "")}</div>
+          </div>
+        </div>
+        <div class="critique-grid">
+          <div class="critique-box pros">
+            <h4>✨ کلام کی خوبیاں</h4>
+            <ul>${(critique.pros || []).map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+          </div>
+          <div class="critique-box cons">
+            <h4>⚠️ کلام کی خامیاں اور تجاویز</h4>
+            <ul>${(critique.cons || []).map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // بیاض
+    function loadBayaz() {
+      const items = JSON.parse(localStorage.getItem(STORAGE_KEY_BAYAZ) || "[]");
+      document.getElementById("bayazCount").textContent = `${items.length} کلام`;
+      const list = document.getElementById("bayazList");
+      if (!items.length) {
+        list.innerHTML = `<div class="note">ابھی بیاض میں کوئی کلام محفوظ نہیں ہے۔</div>`;
+        return;
+      }
+      list.innerHTML = items.map((item, idx) => `
+        <div class="bayaz-item">
+          <div class="bayaz-item-text">${escapeHtml(item.text.split("\n")[0])}</div>
+          <div style="display:flex; gap:6px;">
+            <button class="mini-btn" onclick="openBayazItem(${idx})">کھولیں</button>
+            <button class="mini-btn" onclick="deleteBayazItem(${idx})">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.openBayazItem = function(idx) {
+      const items = JSON.parse(localStorage.getItem(STORAGE_KEY_BAYAZ) || "[]");
+      if (items[idx]) poetryInput.value = items[idx].text;
+    };
+    window.deleteBayazItem = function(idx) {
+      const items = JSON.parse(localStorage.getItem(STORAGE_KEY_BAYAZ) || "[]");
+      items.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY_BAYAZ, JSON.stringify(items));
+      loadBayaz();
+    };
+
+    document.getElementById("taqtiBtn").addEventListener("click", runTaqti);
+    document.getElementById("aiFullTaqtiBtn").addEventListener("click", runAiFullTaqti);
+    document.getElementById("geminiBtn").addEventListener("click", runGeminiCritique);
+
+    document.getElementById("saveBayazBtn").addEventListener("click", () => {
+      const text = poetryInput.value.trim();
+      if (!text) return alert("محفوظ کرنے کے لیے کلام لکھیں۔");
+      const items = JSON.parse(localStorage.getItem(STORAGE_KEY_BAYAZ) || "[]");
+      items.unshift({ text, date: new Date().toISOString() });
+      localStorage.setItem(STORAGE_KEY_BAYAZ, JSON.stringify(items));
+      loadBayaz();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      poetryInput.value = "";
+      resultSection.style.display = "none";
+    });
+
+    // API Modal
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      apiKeyInput.value = localStorage.getItem(STORAGE_KEY_API) || "";
+      settingsModal.classList.add("open");
+    });
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+      settingsModal.classList.remove("open");
+    });
+    document.getElementById("saveApiKeyBtn").addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEY_API, apiKeyInput.value.trim());
+      settingsModal.classList.remove("open");
+      alert("API Key محفوظ ہو گئی۔");
+    });
+
+    loadBayaz();
+  </script>
 </body>
 </html>
+
